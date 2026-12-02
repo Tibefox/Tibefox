@@ -1,7 +1,4 @@
-<p align="center">
-  <img src="./assets/meadow-framed.webp" alt="Zang Huli’s profile banner. Hu Banxian, a Tibetan fox, sits beside a stream in a grassy meadow under a blue sky." width="100%">
-</p>
+![Zang Huli’s signature above a meadow stream, with Hu Banxian sitting on the grassy bank.](./assets/meadow-inscribed.webp)
 
-<p align="center"><strong>Jilin University</strong> · Software Engineering · Class&nbsp;of&nbsp;2028</p>
-
-<p align="center">Personal website · <a href="https://tibefox.top">tibefox.top</a></p>
+**Jilin University** · Software Engineering · Class of 2028  
+Personal website · [tibefox.top](https://tibefox.top)
