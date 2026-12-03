@@ -1,4 +1,4 @@
-![Zang Huli’s signature above a meadow stream, with Hu Banxian sitting on the grassy bank.](./assets/meadow-inscribed.webp)
+![Clouds drift over the Tian Shan as Hu Banxian sits beside a stream and wildflowers reflect recent GitHub contributions.](./assets/tian-shan-meadow.svg)
 
 **Jilin University** · Software Engineering · Class of 2028  
 Personal website · [tibefox.top](https://tibefox.top)
