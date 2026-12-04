@@ -1,8 +1,13 @@
 ![Clouds drift over the Tian Shan as Hu Banxian sits beside a stream among wildflowers.](./assets/tian-shan.svg)
 
-**Yirui Ma**
+<h1 align="center">Yirui Ma</h1>
 
-**Jilin University** · Software Engineering · Class of 2028  
-Personal website · [tibefox.top](https://tibefox.top)
+<h2 align="center">Jilin University</h2>
+
+<p align="center">Software Engineering · Class of 2028</p>
+
+<h3 align="center">Personal website · <a href="https://tibefox.top">tibefox.top</a></h3>
+
+<p align="center">Email · <a href="mailto:3458063587@qq.com">3458063587@qq.com</a></p>
 
 [![Wildflower contribution calendar. Each day grows a sprout or a flower beside an animated mountain stream.](./assets/wildflower-calendar.svg)](https://github.com/Tibefox?tab=overview#js-contribution-activity-description)
