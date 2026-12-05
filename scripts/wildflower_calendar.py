@@ -172,47 +172,164 @@ def grow(day, level, count, position, art):
     return plant
 
 
+FLOWERS = (0, 1, 2, 3, 5)
+# Keep the deep-purple sweet violet (10) in the meadow palette.
+SEED_KINDS = (*range(9), 10)
+MEADOW_KINDS = (*range(8), 10)
+ARTWORK = {g.get("id"): g for g in ET.parse(ART).getroot()}
+EXTRA_ART = ET.parse(ART.parent/"meadow-specimens.svg").getroot()
+EXTRA_FORMS = {g.get("id"):g for g in EXTRA_ART.findall(SVG+"g")}
+# Swap a small share of the neighbouring hues. Keep the established palette.
+COMPANION_SPECIES = {0:13, 1:14, 2:13, 3:14, 4:13, 5:12, 6:12}
+
+def specimen_bank():
+    # grow() already draws the matching stem, leaves and petals of each specimen.
+    # Find one seed for each shape and pose, independently of the calendar.
+    bank = {}
+    d = date(2000, 1, 1)
+    while len(bank) < len(MEADOW_KINDS)*6:
+        rng = random.Random(d.toordinal()+61834)
+        variant, pose = rng.randrange(3), rng.randrange(6)
+        for family in range(4):
+            key = (family*3+variant, pose)
+            if key[0] in MEADOW_KINDS and key not in bank:
+                bank[key] = grow(d, family+1, 1, (70,275,0), ARTWORK)
+        d += timedelta(days=1)
+    return bank
+
+
+
 def refresh(days, output=OUTPUT):
+    """Update the rolling-year artwork while preserving the unchanged landscape."""
     root = ET.parse(output).getroot()
-    existing = root.findall(SVG+"g[@class='plant']")
-    by_date = {date.fromisoformat(p.get("data-label")[:10]):p for p in existing}
-    def matches(p,level,count):
-        return int(p.get("data-level","0"))==level and int(p.get("data-label").split(" · ")[1].split()[0])==count
-    if len(by_date)==len(days) and all(d in by_date and matches(by_date[d],level,n) for d,level,n in days):
-        return
     start = days[0][0] - timedelta(days=(days[0][0].weekday()+1)%7)
-    anchors,positions = coordinates(start,(days[-1][0]-start).days//7+1)
-    art = {item.get("id"):item for item in ET.parse(ART).getroot()}
-    insert = list(root).index(existing[0])
+    anchors, positions = coordinates(start,(days[-1][0]-start).days//7+1)
+    rows = {day.isoformat(): (level,count) for day,level,count in days}
+    coords = {day.isoformat(): tuple(round(v,2) for v in positions[day][:2])
+              for day,_,_ in days}
+    for item in list(root):
+        if item.get("class") in ("plant","bloom") or item.get("id")=="meadow-library":
+            root.remove(item)
+    library = ET.Element(SVG+"defs", {"id": "meadow-library"})
+    library.extend(deepcopy(list(EXTRA_ART.find(SVG+"defs"))))
+    root.insert(2,library)
+    bank = specimen_bank()
+    shapes = {}
+    def shape(key):
+        if key not in shapes:
+            kind, pose = key
+            template = {12:3, 13:1, 14:3, 15:2, 16:3}.get(kind,kind)
+            src = bank[template,pose]
+            glyph=deepcopy(src.find(SVG+"defs/"+SVG+"g"))
+            species = src.get("data-species")
+            if template != kind:
+                head = EXTRA_FORMS[f"heads-{kind}"]
+                species = head.get("data-species")
+                # grow() wraps the head and two leaves separately. Keep their
+                # stem attachments and use a different viewing angle for each pose.
+                head_group, *leaves = glyph.findall(SVG+"g")
+                del head_group[:]
+                tilt = (-19,9,23,-6,14,-12)[pose]
+                facing = (-1 if pose%2 else 1)*(1-.035*(pose%3))
+                face = ET.SubElement(head_group,SVG+"g",transform=f"rotate({tilt}) scale({facing} {1-.05*(pose%4)})")
+                face.extend(deepcopy(list(head)))
+                for leaf in leaves:
+                    del leaf[:]
+                    leaf.extend(deepcopy(list(EXTRA_FORMS[f"leaves-{kind}"])))
+            gid="bloom-%d-%d"%key
+            glyph.set("id",gid)
+            library.append(glyph)
+            shapes[key]=(gid,src.find(".//"+SVG+"animateTransform"),species)
+        return shapes[key]
+
+    stems = []
+    # Inactive dates reserve their patch of open grass without rendering a sprout.
+    occupied = [(*coords[day], 2.3) for day,(level,_) in rows.items() if not level]
+    # Reserve the centre of each active patch, then distribute extra blooms into
+    # open ground. Every head remains closest to its own date's landscape anchor.
+    for day,(level,_) in rows.items():
+        if level:
+            occupied.append((*coords[day],3.8))
+    for j in range(max(FLOWERS)):
+        for day,(level,count) in rows.items():
+            if j>=FLOWERS[level]:
+                continue
+            x,y=coords[day]
+            rng=random.Random(f"patch/{day}/{j}")
+            neighbours=[p for other,p in coords.items() if other!=day and math.dist((x,y),p)<40]
+            nearby = [(xx, yy, radius) for xx, yy, radius in occupied
+                      if abs(xx-x)<40 and abs(yy-y)<40]
+            positions=[]
+            for _ in range(180):
+                angle=rng.uniform(0,math.tau)
+                rad=rng.uniform(.2,2.0) if j==0 else rng.uniform(4,13)
+                pos=(x+rad*math.cos(angle),y+rad*math.sin(angle))
+                if any(math.dist(pos,p)<rad for p in neighbours):
+                    continue
+                clearance=min((math.hypot(pos[0]-px,pos[1]-py)-pr for px,py,pr in nearby
+                              if j or (px,py)!=(x,y)), default=8)
+                positions.append((min(clearance,8)-.24*abs(rad-(1 if not j else 8)),pos))
+            px,py=max(positions)[1] if positions else (x,y)
+            kind=rng.randrange(12)
+            if kind not in SEED_KINDS:
+                # Reassign only retired flowers, without changing the placement RNG.
+                kind = random.Random(f"palette/{day}/{j}").choice(SEED_KINDS)
+            pose=rng.randrange(6)
+            if kind in COMPANION_SPECIES and random.Random(f"meadow-form/{day}/{j}").random()<.32:
+                kind = COMPANION_SPECIES[kind]
+            if kind in (1, 2, 7) and random.Random(f"cornel/{day}/{j}").random()<.28:
+                kind = 15
+            if kind in (5, 8) and random.Random(f"peony/{day}/{j}").random()<.24:
+                kind = 16
+            if kind == 8:
+                kind = random.Random(f"replacement/{day}/{j}").choice((0, 3, 4, 12, 14, 16))
+            gid,motion,species=shape((kind,pose))
+            scale=rng.uniform(.62,.83)
+            occupied.append((px,py,4.6*scale))
+            g=ET.Element(SVG+"g",{"class":"bloom","data-day":day,"data-species":species,
+                "transform":f"translate({px:.3f} {py:.3f}) scale({scale:.3f})"})
+            ET.SubElement(g,SVG+"title").text=f"{day} · {count} contribution{'s' if count!=1 else ''} · {species}"
+            wind=ET.SubElement(g,SVG+"g",{"class":"wind"})
+            ET.SubElement(wind,SVG+"animateTransform",dict(motion.attrib,begin=f"{-((px/115+py/490+rng.uniform(-.45,.45))%11.4):.2f}s"))
+            ET.SubElement(wind,SVG+"use",href="#"+gid)
+            ET.SubElement(g,SVG+"use",{"class":"still-plant","href":"#"+gid})
+            stems.append((py+scale*float(motion.get("values").split(";")[0].split()[2]),g))
+
     months = root.findall(SVG+"text[@y='377']")
+    insert = list(root).index(months[0])
     month_style = months[0].attrib.copy()
-    for item in existing+months:
-        root.remove(item)
-    plants = []
-    for day,level,n in days:
-        position = positions[day]
-        plant = by_date.get(day)
-        if (plant is None or not matches(plant,level,n)
-                or plant.get("transform")!=f"translate({position[0]:.2f} {position[1]:.2f})"):
-            plant = grow(day,level,n,position,art)
-        root_y = float(re.match(r"M[^,]+,([-\d.]+)",plant.find(".//"+SVG+"path").get("d"))[1])
-        plants.append((position[1]+root_y,plant))
-    for _,plant in sorted(plants,key=lambda item:item[0]):
-        root.insert(insert,plant)
-        insert+=1
+    for month in months:
+        root.remove(month)
+    labels = []
     for day,_,_ in days:
         if day.day==1:
-            label=ET.Element(SVG+"text",month_style.copy())
+            label = ET.Element(SVG+"text",month_style.copy())
             label.set("x",f"{anchors[(day-start).days//7]:.2f}")
-            label.text=calendar.month_abbr[day.month]
-            root.insert(insert,label)
-            insert+=1
-    footer=root.findall(SVG+"g")[-1].findall(SVG+"text")
-    footer[0].text=f"{sum(n for _,_,n in days)} contributions"
-    footer[1].text=f"{days[0][0]:%d %b %Y} – {days[-1][0]:%d %b %Y}"
-    temporary=output.with_suffix(".tmp")
-    ET.ElementTree(root).write(temporary,encoding="utf-8")
-    temporary.replace(output)
+            label.text = calendar.month_abbr[day.month]
+            labels.append(label)
+    root[insert:insert] = [p for _,p in sorted(stems,key=lambda item:item[0])] + labels
+    footer = root[-1]
+    texts = footer.findall(SVG+"text")
+    texts[0].text = f"{sum(count for _,_,count in days)} contributions"
+    texts[1].text = f"{days[0][0]:%d %b %Y} – {days[-1][0]:%d %b %Y}"
+    zero = footer.findall(SVG+"g")[0]
+    del zero[:]
+    ET.SubElement(zero,SVG+"text",{"text-anchor":"middle","y":"5","font-size":"13"}).text = "0"
+    # Use the same species across the legend so its only changing cue is density.
+    for group,n in zip(footer.findall(SVG+"g")[1:],FLOWERS[1:]):
+        for child in list(group):
+            group.remove(child)
+        offsets={1:[(0,-1)],2:[(-5,0),(5,-2)],3:[(-6,1),(0,-5),(6,2)],
+                 5:[(-8,-1),(-4,4),(0,-6),(5,3),(8,-2)]}[n]
+        for x,y in offsets:
+            ET.SubElement(group,SVG+"use",href="#"+shape((6,2))[0],transform=f"translate({x} {y}) scale(.39)")
+    root.find(SVG+"desc").text = ("Open grass marks quiet days. One, two, three or five flowers mark "
+                                 "increasing daily activity. Species and colors vary independently of activity.")
+    data = ET.tostring(root, encoding="utf-8")
+    if data != output.read_bytes():
+        tmp = output.with_suffix(".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(output)
 
 
 if __name__=="__main__":

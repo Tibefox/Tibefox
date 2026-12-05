@@ -10,4 +10,4 @@
 
 <p align="center">Email · <a href="mailto:3458063587@qq.com">3458063587@qq.com</a></p>
 
-[![Wildflower contribution calendar. Each day grows a sprout or a flower beside an animated mountain stream.](./assets/local-light/wildflower-calendar.svg)](https://github.com/Tibefox?tab=overview#js-contribution-activity-description)
+[![Wildflower contribution calendar. Flower clusters show daily activity beside a mountain stream. Quiet days are open grass.](./assets/local-light/wildflower-calendar.svg)](https://github.com/Tibefox?tab=overview#js-contribution-activity-description)

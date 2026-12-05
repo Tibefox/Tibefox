@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="meadow-bell">
+      <path d="M0 -5.5C-2.8 -5.8 -3.1 -3.7 -3.5 -.7Q-3.8 1.5 -5.2 3.1Q-3.8 2.8 -2.6 4.4Q-1.3 3.2 -.3 5Q1.2 3.1 2.5 4.1Q3.2 2.5 4.7 2.7Q3.4 .9 3 -1.7Q2.5 -5.3 0 -5.5Z" fill="#9b98b7"/>
+      <path d="M-.5 -5Q-2.3 -2.4 -2.5 3.1M.4 -4.9Q1.8 -2.2 2 2.8" fill="none" stroke="#787e9a" stroke-width=".45"/>
+      <path d="M-2.7 -4.5L-2 -6.9L-.6 -5.7L.4 -7.5L1 -5.8L2.6 -6.2L2 -4.7L.3 -5.3Z" fill="#818e69"/>
+    </g>
+    <g id="meadow-bedstraw">
+      <path d="M0 -.4Q-2.6 -3.9 -2 -1Q-4.6 .2 -1 .9Q-.5 4.1 .6 1.1Q3.9 2 1.6 -.4Q3.3 -3 .7 -1.6Z" fill="#d6c584"/>
+      <circle r=".45" fill="#b49c61"/>
+    </g>
+    <g id="meadow-forget-me-not">
+      <path d="M0 -1Q-2.4 -4.7 -.6 -5Q1.1 -5.8 1.5 -2.3Q3.9 -4.4 4.7 -2.6Q5.4 -.9 2.3 -.2Q5.1 1.6 3.8 3Q2.6 4.5 .6 1.9Q.3 5 -1.6 4.3Q-3.1 3.5 -1.6 1Q-4.9 1.6 -4.8 -.4Q-4.4 -2.3 -1.4 -1.4Z" fill="#9cb6c2"/>
+      <ellipse cy="-.25" rx="1.2" ry=".95" fill="#d8c588"/><circle cy="-.25" r=".42" fill="#839093"/>
+    </g>
+    <g id="meadow-cornel-floret">
+      <path d="M0 -.55Q-1.6 -2.1 -1.75 -1.2Q-1.9 -.6 -.62 0Q-2.15 1.3 -1.45 1.6Q-.7 1.8 0 .6Q1.15 2 1.6 1.3Q1.75 .6 .66 0Q2.1 -1.25 1.4 -1.65Q.6 -1.8 0 -.55Z" fill="#705772"/>
+      <circle r=".37" fill="#a3949b"/>
+    </g>
+    <g id="meadow-peony-petal">
+      <path d="M.1 .7C-2.4 -.6 -5.3 -2.9 -5.4 -5.6Q-5.6 -7.4 -4.5 -8Q-3.7 -8.9 -2.5 -8.3Q-1.4 -9.7 -.2 -8.8Q1.6 -9.7 2.6 -8.3Q4.3 -8.7 4.7 -7Q5.5 -4 -.2 .8Z" fill="currentColor"/>
+      <path d="M-.1 0Q-1.5 -3.4 -2.9 -6.3M.2 -.1Q.7 -3.5 2.6 -6.7" fill="none" stroke="#a87e88" stroke-width=".23" opacity=".58"/>
+    </g>
+  </defs>
+  <g id="heads-12" data-species="Campanula rotundifolia">
+    <path d="M0 2Q.2 -11 -4.3 -8.8Q-6.4 -7.9 -6 -4.3M-.1 -3Q3.4 -10.7 5.3 -6.6" fill="none" stroke="#808d6d" stroke-width=".68"/>
+    <use href="#meadow-bell" transform="translate(-5.3 1.1) rotate(-15) scale(.86)"/>
+    <use href="#meadow-bell" transform="translate(6 -2) rotate(-9) scale(.68)"/>
+  </g>
+  <g id="leaves-12"><path d="M0 0Q-1.4 -4.1 1.2 -8.4Q1.5 -3.3 0 0Z" fill="#81916e" transform="rotate(38)"/></g>
+  <g id="heads-13" data-species="Galium verum">
+    <path d="M0 1Q.4 -4 -1 -10M0 -1Q-2 -4.5 -6.1 -4.9M-.5 -4Q3.5 -4.6 6 -7.7M-1 -6.4L-4.3 -8.5" fill="none" stroke="#8a956c" stroke-width=".58"/>
+    <use href="#meadow-bedstraw" transform="translate(-1 -10) scale(.72)"/>
+    <use href="#meadow-bedstraw" transform="translate(-4.5 -8.4) rotate(19)"/>
+    <use href="#meadow-bedstraw" transform="translate(-6.5 -4.7) rotate(-28)"/>
+    <use href="#meadow-bedstraw" transform="translate(-2.8 -3.6) scale(.89)"/>
+    <use href="#meadow-bedstraw" transform="translate(.9 -5.9) rotate(25)"/>
+    <use href="#meadow-bedstraw" transform="translate(3.9 -5) scale(1.1)"/>
+    <use href="#meadow-bedstraw" transform="translate(6.4 -8.2) scale(.83)"/>
+  </g>
+  <g id="leaves-13"><path d="M0 0Q-3 -1.5 -5.2 -5Q-1.8 -3 0 0ZM0 0Q.2 -4 1.7 -6.5Q1.4 -2 0 0ZM0 0Q2.6 -3.3 5.3 -3.8Q3.5 -1.2 0 0Z" fill="#83906a"/></g>
+  <g id="heads-14" data-species="Myosotis alpestris">
+    <path d="M.2 1Q-1 -6 -5.2 -6.5M-.5 -1Q4 -8 6 -5.2M-4.2 -5.5Q-7.7 -7 -7.5 -4.7" fill="none" stroke="#849173" stroke-width=".7"/>
+    <ellipse cx="-7.2" cy="-4.4" rx="1.1" ry="1.4" fill="#a4aba1"/>
+    <use href="#meadow-forget-me-not" transform="translate(-4.5 -6.8) rotate(-25) scale(.72 .6)"/>
+    <use href="#meadow-forget-me-not" transform="translate(4.6 -4.9) rotate(19) scale(.82 .71)"/>
+    <use href="#meadow-forget-me-not" transform="translate(-.3 -.3) rotate(8) scale(.90 .75)"/>
+  </g>
+  <g id="leaves-14"><path d="M0 0Q-2.8 -3.3 -2 -6.5Q-.8 -8.8 .6 -7.3Q2.2 -4.6 0 0Z" fill="#829475" transform="rotate(35)"/></g>
+  <g id="heads-15" data-species="Cornus suecica">
+    <g transform="rotate(13) scale(1 .86)">
+      <path d="M-.1 -.2Q-5 -3.1 -4.5 -7.3Q-3.9 -9.1 -3.1 -9.7Q1.7 -7.9 1.2 -3.3Z" fill="#ddd9d3"/>
+      <path d="M.2 -.4Q2.8 -6.5 7.5 -6.8Q8.8 -4.6 7.1 -2.3Q5.1 .6 1.8 1Z" fill="#d3d1d1"/>
+      <path d="M.7 .3Q5.8 2.1 5.5 7.2Q5.4 8.2 4.8 8.9Q.5 9 -1.2 3.5Z" fill="#e6e1d9"/>
+      <path d="M-.4 .5Q-2.3 5.8 -7.7 5.4Q-8.5 3.3 -6.9 1.2Q-4.1 -1.8 -.8 -.9Z" fill="#d9d6cf"/>
+      <path d="M0 0Q-2.6 -4 -3.3 -7.6M0 0Q4 -2 6.2 -4.6M0 0Q2.6 3.1 4.3 7M0 0Q-3.5 1.6 -6.2 4" fill="none" stroke="#b6b0b7" stroke-width=".36"/>
+      <use href="#meadow-cornel-floret" transform="translate(-2 -1.2) scale(.85)"/>
+      <use href="#meadow-cornel-floret" transform="translate(.1 -2.3) rotate(19)"/>
+      <use href="#meadow-cornel-floret" transform="translate(2.3 -1.2) scale(.78)"/>
+      <use href="#meadow-cornel-floret" transform="translate(1.9 1) rotate(-9)"/>
+      <use href="#meadow-cornel-floret" transform="translate(0 2.2) scale(.9)"/>
+      <use href="#meadow-cornel-floret" transform="translate(-2 1) rotate(18)"/>
+      <use href="#meadow-cornel-floret" transform="rotate(-13)"/>
+    </g>
+  </g>
+  <g id="leaves-15" transform="rotate(35)">
+    <g transform="rotate(40)"><path d="M0 0Q-4 -2.2 -3.3 -5.2Q-2.8 -7.1 -1.9 -8.6Q1.8 -7.6 2 -4.7Q2.3 -1.7 0 0Z" fill="#82916c"/>
+    <path d="M0 -.1Q-.1 -4 -1.7 -7.6M-.3 -1Q-2.1 -3.3 -2.1 -5.8M-.3 -1Q1.1 -4 -.9 -6.8" fill="none" stroke="#a7b08c" stroke-width=".34"/></g>
+  </g>
+  <g id="heads-16" data-species="Paeonia lactiflora">
+    <g transform="rotate(-8) scale(1.02 .78)">
+      <use href="#meadow-peony-petal" color="#c59ba3" transform="rotate(-21) scale(.96 1.1)"/>
+      <use href="#meadow-peony-petal" color="#d3aeb2" transform="rotate(27) scale(.94 1.06)"/>
+      <use href="#meadow-peony-petal" color="#cfa7ad" transform="rotate(74)"/>
+      <use href="#meadow-peony-petal" color="#c39aa2" transform="rotate(122) scale(.96 1)"/>
+      <use href="#meadow-peony-petal" color="#d8b3b6" transform="rotate(165) scale(.97 .91)"/>
+      <use href="#meadow-peony-petal" color="#cea3ac" transform="rotate(210) scale(1.03 .93)"/>
+      <use href="#meadow-peony-petal" color="#d4adb3" transform="rotate(257)"/>
+      <use href="#meadow-peony-petal" color="#dbb7ba" transform="rotate(299) scale(.98 .94)"/>
+      <ellipse rx="2.65" ry="2.12" fill="#ae995f"/>
+      <path d="M-2.3 1l-.8 -1.7M-1.8 .3l-.9 -1.8M-1 -.3l-.5 -2M0 -.8l-.1 -1.9M.7 -.5l.6 -2M1.5 -.3l.9 -1.7M1.8 .7l1.1 -1.6M.8 1.3l.8 -1.4M-1.1 1.3l-.7 -1.3M-.2 1l-.3 -1.6" fill="none" stroke="#d8c180" stroke-width=".72" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="leaves-16">
+    <g transform="rotate(40)">
+      <path d="M0 0Q-.5 -3.4 .4 -5.6M.1 -2Q-2.3 -3 -3 -4M0 -2Q1.7 -2.5 2.9 -3.8" fill="none" stroke="#879271" stroke-width=".5"/>
+      <path d="M.3 -4.4Q-1.5 -7.4 -.6 -9.2L.4 -8.7L1.2 -10.5Q2.5 -7.4 .3 -4.4ZM-1.7 -3Q-4.5 -3.4 -5.6 -6.9Q-2.3 -6 -1.7 -3ZM1.4 -3Q1.6 -5.6 5.1 -7Q4 -3.6 1.4 -3Z" fill="#82906e"/>
+    </g>
+  </g>
+</svg>
