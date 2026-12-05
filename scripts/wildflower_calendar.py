@@ -1,4 +1,5 @@
 """Render the same rolling calendar and activity levels visible on the public profile."""
+from collections import Counter, defaultdict
 from copy import deepcopy
 import math
 import random
@@ -199,6 +200,55 @@ def specimen_bank():
 
 
 
+# The eight flowers selected for the daily clusters.
+DAILY_KINDS = {
+    "Leucanthemum vulgare": 0, "Linum perenne": 3, "Centaurea cyanus": 6,
+    "Trifolium pratense": 7, "Viola odorata": 10, "Galium verum": 13,
+    "Myosotis alpestris": 14, "Paeonia lactiflora": 16,
+}
+
+
+def group_by_day(plants, previous, shape):
+    groups = defaultdict(list)
+    poses = defaultdict(list)
+    for plant in plants:
+        species = plant.get("data-species")
+        groups[plant.get("data-day")].append(plant)
+        ref = plant.find(SVG+"use").get("href")
+        wind = plant.find(".//"+SVG+"animateTransform")
+        pivot = wind.get("values").split(";")[0].split()[1:]
+        if (ref, pivot) not in poses[species]:
+            poses[species].append((ref, pivot))
+
+    primary = {}
+    for day, cluster in groups.items():
+        counts = Counter(p.get("data-species") for p in cluster)
+        primary[day] = previous.get(day, counts.most_common(1)[0][0])
+    usage = Counter(species for species in primary.values() if species in DAILY_KINDS)
+    for day in sorted(groups):
+        species = primary[day]
+        if species not in DAILY_KINDS:
+            least_used = min(usage[s] for s in DAILY_KINDS)
+            choices = sorted(s for s in DAILY_KINDS if usage[s] == least_used)
+            species = random.Random(f"{day}/replacement").choice(choices)
+            usage[species] += 1
+        if not poses[species]:
+            for pose in range(6):
+                gid, motion, _ = shape((DAILY_KINDS[species], pose))
+                pivot = motion.get("values").split(";")[0].split()[1:]
+                poses[species].append(("#"+gid, pivot))
+        for i, plant in enumerate(groups[day]):
+            ref, pivot = random.Random(f"{day}/pose/{i}").choice(poses[species])
+            plant.set("data-species", species)
+            title = plant.find(SVG+"title")
+            title.text = title.text.rsplit(" · ", 1)[0]+" · "+species
+            for use in plant.findall(".//"+SVG+"use"):
+                use.set("href", ref)
+            wind = plant.find(".//"+SVG+"animateTransform")
+            wind.set("values", ";".join(" ".join([v.split()[0], *pivot])
+                                        for v in wind.get("values").split(";")))
+
+
 def refresh(days, output=OUTPUT):
     """Update the rolling-year artwork while preserving the unchanged landscape."""
     root = ET.parse(output).getroot()
@@ -207,6 +257,11 @@ def refresh(days, output=OUTPUT):
     rows = {day.isoformat(): (level,count) for day,level,count in days}
     coords = {day.isoformat(): tuple(round(v,2) for v in positions[day][:2])
               for day,_,_ in days}
+    previous = {}
+    if root.get("data-layout") == "daily-clusters":
+        previous = {p.get("data-day"):p.get("data-species")
+                    for p in root.findall(SVG+"g[@class='bloom']")}
+    root.set("data-layout", "daily-clusters")
     for item in list(root):
         if item.get("class") in ("plant","bloom") or item.get("id")=="meadow-library":
             root.remove(item)
@@ -307,7 +362,9 @@ def refresh(days, output=OUTPUT):
             label.set("x",f"{anchors[(day-start).days//7]:.2f}")
             label.text = calendar.month_abbr[day.month]
             labels.append(label)
-    root[insert:insert] = [p for _,p in sorted(stems,key=lambda item:item[0])] + labels
+    plants = [p for _,p in sorted(stems,key=lambda item:item[0])]
+    group_by_day(plants, previous, shape)
+    root[insert:insert] = plants + labels
     footer = root[-1]
     texts = footer.findall(SVG+"text")
     texts[0].text = f"{sum(count for _,_,count in days)} contributions"
@@ -324,7 +381,15 @@ def refresh(days, output=OUTPUT):
         for x,y in offsets:
             ET.SubElement(group,SVG+"use",href="#"+shape((6,2))[0],transform=f"translate({x} {y}) scale(.39)")
     root.find(SVG+"desc").text = ("Open grass marks quiet days. One, two, three or five flowers mark "
-                                 "increasing daily activity. Species and colors vary independently of activity.")
+                                 "increasing daily activity. Each day has one species from a palette of eight.")
+    # Export only the daily specimens, legend glyphs and petal motifs they reference.
+    keep = {u.get("href") for node in [*plants, footer] for u in node.iter(SVG+"use")}
+    for glyph in list(library):
+        if "#"+glyph.get("id") in keep:
+            keep.update(u.get("href") for u in glyph.iter(SVG+"use"))
+    for glyph in list(library):
+        if "#"+glyph.get("id") not in keep:
+            library.remove(glyph)
     data = ET.tostring(root, encoding="utf-8")
     if data != output.read_bytes():
         tmp = output.with_suffix(".tmp")

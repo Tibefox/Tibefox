@@ -10,4 +10,4 @@
 
 <p align="center">Email · <a href="mailto:3458063587@qq.com">3458063587@qq.com</a></p>
 
-[![Wildflower contribution calendar. Flower clusters show daily activity beside a mountain stream. Quiet days are open grass.](./assets/local-light/wildflower-calendar.svg)](https://github.com/Tibefox?tab=overview#js-contribution-activity-description)
+[![Wildflower contribution calendar. Each active day has one flower species, and cluster size shows activity. Quiet days are open grass.](./assets/local-light/wildflower-calendar.svg)](https://github.com/Tibefox?tab=overview#js-contribution-activity-description)
