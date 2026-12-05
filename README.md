@@ -1,4 +1,4 @@
-![Clouds drift over the Tian Shan as Hu Banxian sits beside a stream among wildflowers.](./assets/tian-shan.svg)
+![Clouds drift over the Tian Shan as Hu Banxian sits beside a stream among wildflowers.](./assets/local-light/tian-shan.svg)
 
 <h1 align="center">Yirui Ma</h1>
 
@@ -10,4 +10,4 @@
 
 <p align="center">Email · <a href="mailto:3458063587@qq.com">3458063587@qq.com</a></p>
 
-[![Wildflower contribution calendar. Each day grows a sprout or a flower beside an animated mountain stream.](./assets/wildflower-calendar.svg)](https://github.com/Tibefox?tab=overview#js-contribution-activity-description)
+[![Wildflower contribution calendar. Each day grows a sprout or a flower beside an animated mountain stream.](./assets/local-light/wildflower-calendar.svg)](https://github.com/Tibefox?tab=overview#js-contribution-activity-description)

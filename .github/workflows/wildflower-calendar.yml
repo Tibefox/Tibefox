@@ -22,15 +22,23 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
-      - run: python3 scripts/wildflower_calendar.py
-      - name: Publish changed calendar
+      - name: Read public contributions
+        id: calendar
+        continue-on-error: true
+        run: python3 scripts/wildflower_calendar.py
+      - name: Render current Changchun light
+        run: python3 scripts/profile_light.py
+      - name: Publish changed profile artwork
         run: |
-          git add -- assets/wildflower-calendar.svg
-          if git diff --cached --quiet -- assets/wildflower-calendar.svg; then
+          git add -- assets/wildflower-calendar.svg assets/local-light/
+          if git diff --cached --quiet -- assets/wildflower-calendar.svg assets/local-light/; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh wildflower contribution calendar'
+          git commit -m 'Refresh contribution calendar and Changchun light'
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Report calendar fetch failure
+        if: steps.calendar.outcome == 'failure'
+        run: exit 1
