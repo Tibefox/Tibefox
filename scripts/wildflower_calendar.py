@@ -159,13 +159,13 @@ def grow(day, level, count, position, art):
     element(glyph,"circle",r="6",fill="transparent")
     wind = element(plant,"g",**{"class":"wind"})
     phase = x/126 + min(1,max(0,(y-192)/156))*.84
-    amplitude = 10+8*depth
+    amplitude = (10+8*depth)*1.5
     values = []
     for i in range(37):
         t = math.tau*(i%36)/36
         angle = amplitude*(.70*math.sin(2*t-phase)+.25*math.sin(t-phase*.54)+.08*math.sin(4*t-2*phase+.3))
         values.append(f"{angle:.3f} {-dx:.2f} {h:.2f}")
-    element(wind,"animateTransform",attributeName="transform",type="rotate",dur="12s",
+    element(wind,"animateTransform",attributeName="transform",type="rotate",dur="11.4s",
             repeatCount="indefinite",values=";".join(values))
     element(wind,"use",href="#"+glyph_id)
     element(plant,"use",href="#"+glyph_id,**{"class":"still-plant"})
