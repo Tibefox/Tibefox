@@ -249,6 +249,45 @@ def group_by_day(plants, previous, shape):
                                         for v in wind.get("values").split(";")))
 
 
+def share_flower_shapes(library):
+    """Reuse identical paths and groups across the day's flower specimens."""
+    for node in library.iter():
+        if node.tail and not node.tail.strip():
+            node.tail = None
+        if node.text and not node.text.strip():
+            node.text = None
+
+    shared = ET.Element(SVG + "defs")
+    library.insert(0, shared)
+    while True:
+        duplicates = defaultdict(list)
+        for parent in library.iter():
+            for child in parent:
+                if child.tag in (SVG + "g", SVG + "path") and "id" not in child.attrib:
+                    shape = ET.tostring(child)
+                    if len(shape) > 140:
+                        duplicates[shape].append((parent, child))
+
+        initial_count = len(shared)
+        # Share large groups first, then check which smaller paths still exist.
+        for shape in sorted(duplicates, key=len, reverse=True):
+            matches = duplicates[shape]
+            if len(matches) < 2:
+                continue
+            reachable = set(library.iter())
+            copies = [(p, c) for p, c in matches if p in reachable and c in p]
+            if len(copies) < 2:
+                continue
+            shape_id = f"petal{len(shared)}"
+            definition = ET.fromstring(shape)
+            definition.set("id", shape_id)
+            shared.append(definition)
+            for parent, child in copies:
+                parent[list(parent).index(child)] = ET.Element(SVG + "use", href="#" + shape_id)
+        if len(shared) == initial_count:
+            break
+
+
 def refresh(days, output=OUTPUT):
     """Update the rolling-year artwork while preserving the unchanged landscape."""
     root = ET.parse(output).getroot()
@@ -390,6 +429,7 @@ def refresh(days, output=OUTPUT):
     for glyph in list(library):
         if "#"+glyph.get("id") not in keep:
             library.remove(glyph)
+    share_flower_shapes(library)
     data = ET.tostring(root, encoding="utf-8")
     if data != output.read_bytes():
         tmp = output.with_suffix(".tmp")
